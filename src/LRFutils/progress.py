@@ -47,6 +47,7 @@ class Bar():
         self.prefix = prefix
         self.eta = eta
         self.decimals = decimals
+        self._last_progress = 0
         self.previous_progress = [0]
         self.previous_update = []
         self.lastETA = "-"
@@ -126,6 +127,8 @@ class Bar():
         if prefix is None: prefix = self.prefix
         else: prefix = str(prefix)
 
+        # stop() needs the latest value even when ETA sampling is disabled or throttled.
+        self._last_progress = progress
         progress_normed = progress / self.max
         if progress == self.max : stop = True
         color_bar = color.fg.yellow if stop and progress_normed != 1 else color.fg.lightgreen 
@@ -136,7 +139,7 @@ class Bar():
         if type(progress) == float: progress = round(progress, self.decimals)
         percent  = f" {color_bar}{round(progress_normed*100,self.decimals)                                        if self.decimals > 0 else int(progress_normed*100)}%"
         frac     = f" {color.fg.lightred}{progress}/{self.max}"                                                  if self.max is not None else ''
-        eta      = f" {color.stop}eta {color.fg.blue}{self.update_eta(progress)}"                                  if not stop else ''
+        eta      = f" {color.stop}eta {color.fg.blue}{self.update_eta(progress)}"                                  if self.eta and not stop else ''
         duration = f" {color.fg.purple}{str(datetime.timedelta(seconds=time() - self.start_at)).split('.')[0]}"  if self.duration else ''
 
         prefix  = '' if prefix == '' else color.stop + prefix + ' '
@@ -173,6 +176,7 @@ class Bar():
         ...         break
         ...     bar(i)
         """
-        self(self.previous_progress[-1], stop=True)
+        self(self._last_progress, stop=True)
+        self._last_progress = 0
         self.previous_progress = [0]
         self.lastUpdate = None
