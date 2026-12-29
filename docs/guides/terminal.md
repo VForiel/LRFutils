@@ -12,8 +12,9 @@ for i in range(1001):
 ```
 
 The bar shows the percentage, `i/max`, the elapsed time and an estimated time of arrival averaged over the last
-`average_ETA` updates (10 by default). `bar(i, stop=True)` or `bar.stop()` ends it early (in yellow). Options:
-`width` (80 characters), `decimals` of the percentage, `eta` and `show_duration`.
+`average_ETA` updates (10 by default). Set `eta=False` to skip the estimate or `show_duration=False` to hide the
+elapsed time. You can also set `width` (80 characters by default) and `decimals` for the percentage.
+`bar(i, stop=True)` or `bar.stop()` ends the bar early (in yellow) at the latest progress value.
 
 ## 🌈 Colours
 

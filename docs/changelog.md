@@ -1,5 +1,10 @@
 # 📜 Changelog
 
+## Unreleased
+
+- `progress.Bar(eta=False)` now skips the ETA calculation and display. `bar.stop()` keeps the latest progress
+  even between ETA updates.
+
 ## 0.2.0
 
 LRFutils absorbs VFSciTools, which is no longer maintained.
