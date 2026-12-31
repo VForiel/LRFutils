@@ -26,6 +26,8 @@ class Bar():
         Show the elapsed time.
     average_ETA : int
         Number of updates the ETA is averaged on.
+    color : bool
+        Set to ``False`` to omit ANSI colour codes, including those in the prefix.
 
     Examples
     --------
@@ -41,7 +43,7 @@ class Bar():
     # ________________________________________________________________________________
     # Create a progress bar
 
-    def __init__(self, max:Union[float,int] = 1, width:int = 80, prefix:str = "", eta:bool = True,  decimals:int = 0, show_duration:bool = True, average_ETA:int = 10):
+    def __init__(self, max:Union[float,int] = 1, width:int = 80, prefix:str = "", eta:bool = True,  decimals:int = 0, show_duration:bool = True, average_ETA:int = 10, color:bool = True):
         self.max = max
         self.width = width if isinstance(width,int) else 80
         self.prefix = prefix
@@ -53,6 +55,7 @@ class Bar():
         self.start_at = time()
         self.duration = show_duration
         self.average_ETA = average_ETA
+        self.color = color
 
 
     # ________________________________________________________________________________
@@ -154,7 +157,7 @@ class Bar():
         else:                      bar = color_bar + '━' * (currentBar - 1) + color_bar + '╸' + color.fg.lightgrey  + '━' * (barwidth - currentBar)
 
         msg = f"{prefix}{bar}{suffix}{color.stop}"
-        print(msg, end=end)
+        print(msg if self.color else color.clear(msg), end=end)
 
 
 

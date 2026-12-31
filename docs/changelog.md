@@ -1,5 +1,9 @@
 # 📜 Changelog
 
+## Unreleased
+
+- `progress.Bar(color=False)` omits ANSI colour codes when saving progress to a log.
+
 ## 0.2.0
 
 LRFutils absorbs VFSciTools, which is no longer maintained.
